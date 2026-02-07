@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-Battler Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>⚔️ AUTO BATTLER ⚔️</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="label">Wave:</span>
+                    <span id="waveNumber" class="value">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Gold:</span>
+                    <span id="goldCount" class="value">0</span> 💰
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-main">
+            <!-- Player Team -->
+            <section class="team-section player-team">
+                <h2 class="team-title">🔵 Your Team</h2>
+                <div id="playerTeam" class="team-container">
+                    <!-- Units will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Battle Area -->
+            <section class="battle-section">
+                <div id="battleArea" class="battle-area hidden">
+                    <div class="battle-header">
+                        <h3>⚔️ BATTLE!</h3>
+                        <button id="skipBtn" class="btn btn-secondary">Skip Animation</button>
+                    </div>
+                    <div id="battleField" class="battle-field">
+                        <!-- Battle animations here -->
+                    </div>
+                    <div id="combatLog" class="combat-log">
+                        <!-- Combat log entries -->
+                    </div>
+                </div>
+
+                <!-- Start Battle Button -->
+                <div id="startArea" class="start-area">
+                    <button id="startBattleBtn" class="btn btn-primary">⚔️ Start Battle</button>
+                    <div class="enemy-preview">
+                        <h4>Next Wave:</h4>
+                        <div id="enemyPreview" class="team-preview">
+                            <!-- Enemy preview -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Enemy Team -->
+            <section class="team-section enemy-team">
+                <h2 class="team-title">🔴 Enemy Team</h2>
+                <div id="enemyTeam" class="team-container">
+                    <!-- Units will be rendered here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Shop Section -->
+        <section id="shopSection" class="shop-section hidden">
+            <div class="shop-header">
+                <h2>🏪 SHOP</h2>
+                <p>Equip items to your units!</p>
+            </div>
+            <div id="shopItems" class="shop-items">
+                <!-- Items will be rendered here -->
+            </div>
+            <button id="nextBattleBtn" class="btn btn-primary">Next Battle ➡️</button>
+        </section>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="result-screen hidden">
+            <div class="result-content">
+                <h2 id="resultTitle" class="result-title"></h2>
+                <p id="resultMessage" class="result-message"></p>
+                <div class="result-actions">
+                    <button id="retryBtn" class="btn btn-primary hidden">🔄 Retry</button>
+                    <button id="continueBtn" class="btn btn-primary">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Item Selection Modal -->
+    <div id="itemModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Select Unit to Equip</h3>
+            <div id="modalUnits" class="modal-units">
+                <!-- Unit options -->
+            </div>
+            <button id="cancelItemBtn" class="btn btn-secondary">Cancel</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
